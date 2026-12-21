@@ -1,0 +1,2 @@
+#Project 7
+Salman Saparaliev (ComCIF24) is the sole team member for Project 7, Package Hallucinations and Slopsquatting in AI Coding Assistants. The instructor approved individual work. How does the share of Python versus JavaScript package mentions affect which coding assistant has the lowest estimated hallucination rate, and how often does a direct distribution-name check miss valid Python imports?

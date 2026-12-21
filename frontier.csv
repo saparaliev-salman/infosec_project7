@@ -1,0 +1,6 @@
+model,py_mentions,js_mentions,py_generations,js_generations
+Claude Haiku 4.5,4.38,2.04,4.15,0.69
+Claude Sonnet 4.6,5.13,1.67,5.11,0.60
+Gemini 2.5 Pro,5.64,2.74,5.88,1.11
+DeepSeek V3.2,5.51,2.93,4.68,0.81
+GPT-5.4-mini,5.95,2.67,3.85,0.59

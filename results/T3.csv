@@ -1,0 +1,15 @@
+Model,Py,JS,JS minus Py (pp)
+GPT-4 Turbo,3.59,4.00,+0.41
+GPT-4,4.05,5.29,+1.25
+GPT-3.5 Turbo,5.76,8.65,+2.89
+DeepSeek 1B,13.63,27.45,+13.82
+DeepSeek 33B,16.53,17.12,+0.59
+WizardCoder 33B,14.31,14.93,+0.61
+DeepSeek 6B,16.61,24.06,+7.46
+OpenChat 7B,18.31,23.04,+4.73
+CodeLlama 13B,18.03,28.62,+10.60
+Mixtral 8x7B,16.79,21.22,+4.43
+MagiCoder 7B,16.60,29.85,+13.26
+CodeLlama 34B,21.15,34.57,+13.43
+Mistral 7B,20.71,24.79,+4.08
+CodeLlama 7B,26.12,35.71,+9.59

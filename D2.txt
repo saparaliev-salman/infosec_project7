@@ -1,0 +1,22 @@
+#Problem and motivation
+A dependency suggestion can be wrong even when the code around it looks plausible. A second error can occur during review if a checker confuses an import with a distribution. The research goal is to separate variation in model recommendations from mistakes introduced by validation.
+The project builds on Spracklen et al. [1] and the revised study by Churilov [2]. The former supplies integer counts for two languages. The latter supplies language rates for five newer assistants. A comparison of overall rates would mix the effect of the model with the frequency of each language.
+#Research questions and hypotheses
+RQ1. Do published totals support the original language comparison? I expect the JavaScript excess in [1] to remain positive after excluding Python specialists. A zero or negative mean paired difference would contradict this expectation.
+RQ2. Does one model minimize the estimated mention rate for every language mix in [2]? A change in the first-ranked model anywhere between the two endpoints rejects the constant-ranking hypothesis. I will also check the outcome using affected generations.
+RQ3. Does an import-to-distribution mapping recover file-backed modules missed by a direct label comparison? The comparison counts recognized names on the same frozen module list. An equal or larger miss count under the mapping would contradict the proposed improvement.
+#Threat model
+An assistant suggests a dependency that a developer might accept without verifying its origin. A third party may control a package under a misleading name. The developer can review local files and metadata before acting. The experiment observes the review stage only. It does not measure whether a user would install a dependency or whether any package contains malicious code.
+#Scope
+The design uses a numerical reproduction and two offline experiments. It requires no paid model calls. It cannot reproduce prompt-level recurrence or establish the performance of an assistant released after the cited measurements.
+@
+#Data and tools
+Use the total columns of Tables 7 and 8 of [1] and the two language blocks of Table 2 in version 4 of [2]. Keep the supplied model labels and treat an absent language as missing data. Use Python 3.12, its standard library, a Git repository and frozen metadata. Preserve file-backed labels separately from the lookup table.
+#Analysis plan
+Calculate 100 times the flagged count divided by the total for each observed model and language. Compare both full and matched means. Resample paired model differences 10,000 times using seed 20261221. Treat the resulting range as a composition check because the models were deliberately selected.
+Vary the share of Python mentions in one-point steps. Record all five model rates at each point and solve for pairwise crossings. Repeat with affected generations. Perturb the displayed endpoint rates by half a unit of their last decimal to expose sensitivity to rounding.
+For the local check, parse one synthetic import per known label. Compare normalized names with distribution records and then look up modules through ownership metadata. Report the missed fraction under each rule. Retain unresolved cases for review.
+#Work plan and deliverables
+First, verify input tables and document the source versions. Next, implement the count reproduction and workload experiment. Then freeze a local inventory, run both checks and test the outputs. Finally, prepare the IEEE paper and rehearse the ten-minute demonstration and twelve-minute talk. Salman Saparaliev is responsible for review and presentation.
+#Ethics and reproducibility
+Use aggregate data and metadata without paths or credentials. Never register an invented name or execute untrusted suggestions. Report persistent candidate names privately to registry security teams if encountered. Disclose AI assistance in the paper. Archive inputs, scripts and generated tables together. Reference numbers follow the accompanying literature review.

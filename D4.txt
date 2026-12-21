@@ -1,0 +1,12 @@
+#0–2 min     Explain the inputs
+Open counts.csv. Show the first row. GPT-4 Turbo has 2,739 flagged Python mentions out of 76,313. Divide and multiply by 100 to get 3.59%. Explain that the original authors generated the outputs. Show the two blank JavaScript rows and explain why they cannot be counted as zero.
+#2–4 min     Recalculate the baseline
+Run python study.py 25 in the repository folder. Windows users can substitute py -3.12 for python. Show the matched mean gap of 6.22 percentage points and the opposite sign in the later cohort. Open frontier.csv to distinguish mentions from generations.
+#4–6 min     Change one assumption
+Read the last five lines of the output. At 25% Python, Sonnet has the lowest estimate. Run python study.py 50. Haiku now leads. Ask the audience for another percentage and run the same command. Explain that the crossover near 33% follows from rounded source values.
+#6–8 min     Demonstrate the local check
+Run python audit.py. Point to PIL and Pillow, then to aiohttp. Explain why the synthetic unresolved name requires review. Scroll to the file-backed results at the bottom. The mapping diagnostic above it uses a different denominator. Use 139 labels and 22 misses for the main result.
+#8–10 min     Verify and discuss
+Run python test_project.py. Show the final confirmation and open results/tables.html. Explain why local metadata cannot establish public availability. Name the next step of collecting repeated responses with timestamps and checking code quality separately.
+#If the terminal is unavailable
+Open the saved HTML tables in a browser. Identify this as a walkthrough of saved outputs. A live rerun still requires Python. Extract the archive before starting and rehearse the commands once on the presentation computer.

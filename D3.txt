@@ -1,0 +1,34 @@
+#What does a package hallucination rate measure?
+A coding assistant can generate valid syntax while assigning a task to an unavailable dependency. Researchers must decide what counts as a recommendation, how to identify a package and which registry state applies. A change in any of these choices can change the reported rate without changing a single line of generated code.
+Spracklen et al. [1] studied 576,000 code samples across Python and JavaScript. Their appendix is especially useful for reproduction because it gives counts underneath the reported percentages. The 16 Python rows and 14 JavaScript rows describe overlapping groups. Two Python specialists contribute only to the Python mean. A matched calculation therefore asks a more specific question than the two full averages.
+The artifact [12] connects those numbers to prompt collections and source code. A full replication would require access to compatible models, a record of generation settings and a registry snapshot. An arithmetic reproduction can verify the ratios but inherits the original decisions about parsing and package identity.
+#Why repeated errors matter
+A high count of invalid mentions could arise from one repeated name or many isolated names. These scenarios have different consequences for a reviewer. A recurring recommendation can justify a targeted warning. A changing stream of unfamiliar labels calls for broader validation.
+In the repetition experiment in [1], the researchers selected prompts associated with an earlier error and ran them again. The sampling condition matters. Recurrence on previously problematic prompts does not estimate the likelihood that an arbitrary new request will produce the same name. A study that reports only aggregate rates cannot recover this distinction.
+#Task selection
+Krishna et al. [3] identify task specificity as a factor alongside model choice and programming language. A task that specifies an existing framework gives the assistant a different search space from an open-ended request. This limits direct comparisons of studies built from unrelated tasks. It motivates the use of a common language mix and a clear statement that task composition within each language remains uncontrolled.
+@
+#Registry evidence changes over time
+Churilov [2] re-evaluated five newer assistants. Version 4 used two registry checks and corrected import-name ambiguities. Its 3.63% to 5.02% range for package mentions supersedes earlier estimates for that version of the analysis. The revised generation-level range is 2.15% to 3.39%. These values answer different questions and cannot be interchanged.
+The revision is useful because changes in labels can shift the comparison even with the same output corpus. A name absent from a snapshot may already have existed at the time of generation. A name present today may have appeared later. A reliable retrospective analysis needs timestamps as well as a list of packages.
+#Import names and distribution names
+The Python Packaging User Guide [11] distinguishes the label used in source code from the name of an installable distribution. A distribution can provide multiple modules. A namespace can also span distributions. A checker that converts punctuation and case still cannot derive Pillow from PIL using those transformations alone.
+Djire et al. [5] examine errors that arise when evaluators treat standard-library imports as unavailable packages. Runtime version becomes relevant because the set of bundled modules can change. A Python dependency audit should record the interpreter and distinguish standard-library imports, project files and third-party packages before searching for missing names.
+Raj and Sahu [4] use an existence check alongside a classifier that incorporates metadata. The second step addresses a separate question about the possible risk of an existing package. It depends on the features and labels available for training. Its output should not be treated as direct proof of malicious intent.
+#Implication for this experiment
+The local audit starts from names supported by installed files. This makes false warnings observable with a known denominator. The test deliberately leaves out public-registry coverage. An unresolved name in a local snapshot establishes only that the chosen evidence failed to resolve it. Reporting the exact reference set makes this limitation visible.
+@
+#Defenses and their costs
+Spracklen et al. [1] measured several interventions. For DeepSeek, their Table 4 gives 16.14% without mitigation, 12.24% with retrieval and 13.04% with self-refinement. For CodeLlama the corresponding rates are 26.28%, 13.40% and 25.51%. The much smaller change under self-refinement for CodeLlama cautions against assuming that a second prompt consistently repairs errors.
+Djire et al. [5] report that retrieval improves the rate in 18 of 32 model and language configurations. A retrieval system can supply relevant candidates only when the index and search method fit the task. An incomplete catalog may omit the best dependency. Evaluating whether the solution still performs its intended task makes this trade-off visible.
+PackMonitor [6] intervenes during decoding. Its appeal lies in checking candidate names before they become a final recommendation. Its use depends on access to token generation and on an authoritative list. An internal package or outdated snapshot creates difficulties for an otherwise strict constraint.
+Adaptive unlearning [7] instead targets recurring mistakes in model behavior. This approach assumes access to model updates. It also raises a preservation question. A change that suppresses an undesirable name may alter valid recommendations in nearby tasks. Teams using a hosted model may find post-generation checks easier to evaluate.
+#Comparing the evidence
+%compare
+An allow-list can express a project’s prior approval decisions. It can also reject a correct new dependency. The cost of manual review and the number of useful solutions retained should accompany the count of blocked suggestions. This project evaluates the narrower question of how often two checks recognize known modules.
+@
+#Functional quality and the remaining gap
+Chen et al. [8] use executable tests to assess generated solutions. Liu et al. [9] expand the test cases and expose errors that weaker suites miss. Jain et al. [10] consider how benchmark timing affects evaluation. Together these works suggest a useful follow-up design. Freeze tasks and registry evidence at a known date, retain refusals and test accepted code in a controlled environment.
+The two central studies report language-specific observations, but a reader still has to determine whether a ranking survives a change in workload. This project calculates that boundary and examines a separate source of validation error. It cannot infer how each assistant would perform on new prompts or how much a defense would change functional correctness.
+#References
+%refs
